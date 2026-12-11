@@ -6,7 +6,7 @@ Raymond Mak’s UC Berkeley COLWRIT R4A writing portfolio. A standalone Next.js 
 
 With Node.js 22, run `npm ci` and `npm run dev` from the repository root. To check a release, run `npm run lint` and `npm run build`. The build produces `out/`, a static export with crawlable HTML for every route. To serve that export locally, run `npx serve@14 out`.
 
-Import `raymondymmak/fakeittillyoumakeit` into Vercel as a new project. Keep **Root Directory** at the repository root, use the **Next.js** framework preset, and leave the build and output overrides unset. No environment variables are needed. Assign `fakeittillyoumakeit.vercel.app` to the production project; canonical URLs and the sitemap already use that hostname. If Vercel says it is unavailable, update `site.url` in `lib/site.ts` to the domain you do assign. Use the production URL for the course submission. Leave production access public so search engines can crawl it.
+Deploy `raymondymmak/wired-to-believe` from `main` using the existing Vercel project. Keep **Root Directory** at the repository root, use the **Next.js** framework preset, and leave the build and output overrides unset. No environment variables are needed. The canonical production URL is [wired-to-believe.vercel.app](https://wired-to-believe.vercel.app), set in `lib/site.ts` for canonical URLs, robots.txt, and the sitemap. Leave production access public so search engines can crawl it.
 
 ## Edit the portfolio
 
