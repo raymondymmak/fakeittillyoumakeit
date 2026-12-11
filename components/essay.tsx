@@ -23,9 +23,6 @@ export function Essay({ project, original = false }: { project: Project; origina
         </nav>
       </header>
       <div className="reading-width">
-        {project.number === "02" && (
-          <aside className="draft-note"><strong>Revision in progress.</strong> This is the current Essay II draft; final portfolio revisions are underway.</aside>
-        )}
         <div className="essay-prose prose" id="essay-body">
           {blocks.map((block, index) => {
             if (block.type === "prose") return <Markdown key={index}>{block.text}</Markdown>;
