@@ -1,6 +1,6 @@
 export const site = {
   title: "Wired to Believe",
-  url: "https://fakeittillyoumakeit.vercel.app",
+  url: "https://wired-to-believe.vercel.app",
   subtitle: "On magic, ritual, and the stories we choose to believe.",
   author: "Raymond Mak",
   affiliation: "UC Berkeley · EECS Year 1",
