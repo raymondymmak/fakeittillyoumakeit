@@ -28,7 +28,7 @@ export default function HomePage() {
               <article key={project.slug} className={`project-card project-${project.number}`}>
                 <p className="card-kicker">Project {project.numeral} <span>·</span> {project.form}</p>
                 <h3>{title}</h3>
-                <p className="card-description">{project.description}</p>
+                <p className="card-description">{project.landingDescription}</p>
                 <div className="card-footer">
                   <Link href={`/${project.slug}`} className="card-link" aria-label={`Read Project ${project.numeral} final essay`}>Read essay</Link>
                   <span>{formatWords(wordCount)}</span>

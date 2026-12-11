@@ -7,7 +7,6 @@ import { projects, site } from "../lib/site";
 
 const pages = [
   { href: "/reflection", text: "Reflection" },
-  { href: "/works-cited", text: "Works Cited" },
   { href: "/about", text: "About" },
 ];
 

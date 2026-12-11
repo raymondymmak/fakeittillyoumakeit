@@ -20,7 +20,7 @@ export function Essay({ project, original = false }: { project: Project; origina
         <nav className="reading-links" aria-label="Project editions">
           <Link href={`${base}/process`}>Process</Link>
           {project.number === "01" && <Link href={original ? base : `${base}/original`}>{original ? "Final essay" : "Original draft"}</Link>}
-          <Link href={original ? `/works-cited#${project.slug}` : "#works-cited"}>Works Cited</Link>
+          {!original && <Link href="#works-cited">Works Cited</Link>}
         </nav>
       </header>
       <div className="reading-width">
@@ -59,7 +59,6 @@ export function Essay({ project, original = false }: { project: Project; origina
         )}
         <div className="end-links">
           <Link className="back-link" href="/">← Table of Contents</Link>
-          <Link className="card-link" href={`/works-cited#${project.slug}`}>{original ? "Works Cited" : "Combined bibliography"}</Link>
         </div>
       </div>
     </article>

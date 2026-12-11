@@ -30,7 +30,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             </div>
             <nav aria-label="Footer">
               <Link href="/reflection">Reflection</Link>
-              <Link href="/works-cited">Works Cited</Link>
               <Link href="/about">About</Link>
             </nav>
           </div>

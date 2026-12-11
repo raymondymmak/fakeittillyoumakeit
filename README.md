@@ -1,4 +1,4 @@
-# Fake It Till You Make It
+# Wired to Believe
 
 Raymond Mak’s UC Berkeley COLWRIT R4A writing portfolio. A standalone Next.js App Router and Tailwind app.
 
@@ -11,7 +11,7 @@ Import `raymondymmak/fakeittillyoumakeit` into Vercel as a new project. Keep **R
 ## Edit the portfolio
 
 - `data/project-1.md`, `data/project-1-original.md`, `data/project-2.md`, and `data/project-3.md` hold the manuscripts. Keep the first Markdown heading as the title and separate paragraphs with blank lines. Individual project counts on the home page and essay byline counts are generated from essay prose only; they omit titles, media captions, and bibliography entries.
-- Edit `data/project-1-sources.md`, `data/project-2-sources.md`, or `data/project-3-sources.md` to update Works Cited on both the corresponding final essay and the combined `/works-cited` page. When Essay II and its bibliography are complete, remove the revision notice in `components/essay.tsx` and the source-status notice in `components/project-sources.tsx`.
+- Edit `data/project-1-sources.md`, `data/project-2-sources.md`, or `data/project-3-sources.md` to update Works Cited on the corresponding final essay. When Essay II and its bibliography are complete, remove the revision notice in `components/essay.tsx` and the source-status notice in `components/project-sources.tsx`.
 - To fill the four Essay II photo slots, add `joss-paper-bag.jpg`, `ching-ming-burning.jpg`, `paper-game-consoles.jpg`, and `internet-memorial-service.jpg` under `public/figures/`. The original captions are in `data/project-2.md`; if you edit the start of a caption, update its match in `lib/manuscript.ts`.
 - Edit `data/process/project-1.md`, `data/process/project-2.md`, or `data/process/project-3.md` for the process timelines. Keep six ordered headings in the form `## Step 1 · Title (Notebook section)`, a single `**What changed:**` summary line, a blank line, and `**From my notebook:**` followed by the excerpts as Markdown blockquotes. Keep the excerpts verbatim, label them with their notebook sections where available, and leave out private correspondence. Link directly to a step with `/project-1/process?step=3`.
 - Expand `data/reflection.md` when the letter is ready. Remove the outline notice in `app/reflection/page.tsx` once the letter is drafted.
