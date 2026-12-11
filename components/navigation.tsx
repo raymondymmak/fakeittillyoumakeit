@@ -75,7 +75,7 @@ export function Navigation() {
                 </button>
                 <div id={`${project.slug}-menu`} className="nav-dropdown" hidden={open !== project.slug}>
                   {navLink(base, "Final essay")}
-                  {project.number === "01" && navLink(`${base}/original`, "Original draft")}
+                  {project.hasOriginal && navLink(`${base}/original`, "Original draft")}
                   {navLink(`${base}/process`, "Process")}
                 </div>
               </div>

@@ -15,6 +15,7 @@ export const site = {
 export const projects = [
   {
     slug: "project-1",
+    hasOriginal: true,
     numeral: "I",
     number: "01",
     theme: "Magic & misdirection",
@@ -25,6 +26,7 @@ export const projects = [
   },
   {
     slug: "project-2",
+    hasOriginal: true,
     numeral: "II",
     number: "02",
     theme: "Ritual & remembrance",
@@ -35,6 +37,7 @@ export const projects = [
   },
   {
     slug: "project-3",
+    hasOriginal: false,
     numeral: "III",
     number: "03",
     theme: "Ambition & self-deception",
