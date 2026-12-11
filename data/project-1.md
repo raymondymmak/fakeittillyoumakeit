@@ -1,4 +1,4 @@
-## (revised) Alternate Reality: How magic twists what we believe in
+## Alternate Reality: How magic twists what we believe in
 
 The worst magic trick I’ve ever seen turned out to be one of the best. On The Jonathan Ross Show, Penn Jillette, the more talkative half of Penn & Teller, performs a rope trick on actor Rebel Wilson. By directing her attention away from his obvious slight-of-hand tricks, he leaves her completely bewildered while everyone else knowingly laughs at her expense.
 

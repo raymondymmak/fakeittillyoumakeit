@@ -1,19 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import Markdown from "react-markdown";
 import { EditorialHeading } from "../../../components/editorial-heading";
 import { Essay } from "../../../components/essay";
-import { getEssay, readOptionalMarkdown } from "../../../lib/manuscript";
+import { ProcessTimeline } from "../../../components/process-timeline";
+import { getEssay, getProcessStages } from "../../../lib/manuscript";
 import { projects } from "../../../lib/site";
-
-const stages = [
-  { slug: "ideation", name: "Ideation & Discussions", prompt: "Add a class discussion note, an early question, or a notebook entry that helped narrow the topic." },
-  { slug: "brainstorming", name: "Brainstorming & Mapping", prompt: "Add an idea map, a working outline, or a note showing how you grouped your evidence." },
-  { slug: "rough-middle", name: "Rough Middle", prompt: "Add a passage or notebook entry showing an obstacle, a false start, or a new direction." },
-  { slug: "drafts", name: "Drafts", prompt: "Add draft excerpts or a screenshot with a caption describing what this version was trying to do." },
-  { slug: "revisions", name: "Revisions & Self-Assessment", prompt: "Add a before-and-after excerpt and a short note on what you changed and why." },
-];
 
 type Props = { params: Promise<{ project: string; edition: string }> };
 export const dynamicParams = false;
@@ -44,33 +36,17 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function EditionPage(props: Props) {
   const { project, original } = await resolveEdition(props);
   if (original) return <Essay project={project} original />;
+  const stages = getProcessStages(project).map(({ excerpts, ...stage }) => ({
+    ...stage,
+    excerpts: <Markdown>{excerpts}</Markdown>,
+  }));
 
   return (
     <section className="paper">
       <EditorialHeading label={`Project ${project.numeral} / ${project.theme}`} title="Writing Process"
         intro="An archive of the thinking, drafting, and revision behind the essay." />
       <div className="reading-width">
-        <div className="process-list">
-          {stages.map((stage, index) => {
-            const entry = readOptionalMarkdown(`process/${project.slug}/${stage.slug}`);
-            return (
-              <details key={stage.slug} open={index === 0}>
-                <summary><span className="stage-number">0{index + 1}</span> {stage.name}</summary>
-                <div className="stage-body">
-                  {entry ? <div className="prose"><Markdown>{entry}</Markdown></div> : (
-                    <>
-                      <p>{stage.prompt}</p>
-                      <div className="stage-slots"><span>Notebook entry slot</span><span>Screenshot & caption slot</span></div>
-                    </>
-                  )}
-                </div>
-              </details>
-            );
-          })}
-        </div>
-        <div className="end-links">
-          <Link className="card-link" href={`/${project.slug}`}>Read the final essay</Link>
-        </div>
+        <ProcessTimeline key={project.slug} essayHref={`/${project.slug}`} stages={stages} />
       </div>
     </section>
   );
