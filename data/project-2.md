@@ -8,7 +8,7 @@ A type of joss paper bag, with a waybill-like heading in front, and joss money t
 
 Behind the Chinese rituals connecting life and death is some surprisingly detailed lore. Every object has its meaning, from the waybill-esque piece of paper detailing how to reach the ancestor’s new address (their tombstone), the $101 bills that are specifically odd numbers to prevent bad luck, to the painting of the earth deity to thank him for guarding the ancestor.
 
-Fire is the intermediary between the overworld & underworld. Lighting incense helps guide the soul of the deceased physically back to the tomb; burning joss paper allows us to send money and things to the afterlife. It fits into the Chinese concept of yin and yang: burning an object in the overworld transmits an equal object to the underworld, all perfectly balanced.
+Fire is the intermediary between the overworld and underworld. Lighting incense helps guide the soul of the deceased physically back to the tomb; burning joss paper allows us to send money and things to the afterlife. It fits into the Chinese concept of yin and yang: burning an object in the overworld transmits an equal object to the underworld, all perfectly balanced.
 
 My family and I take the elevator downstairs to the joss paper burners, metal furnaces with rust that look like they’ve been through the flames of hell. Families gather around every burner, and I follow suit by tossing the bag inside, setting it on fire, and fiddling with the metal stick to get everything to burn completely. My mum tells me it is tradition to mutter “come, collect this” repeatedly as we burn the joss paper, so as my eyes water up from the dry white smoke that refuses to flow upwards, the entire family methodically says it one by one once in a while.
 
