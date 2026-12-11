@@ -3,9 +3,8 @@ import Link from "next/link";
 import { Navigation } from "../components/navigation";
 import { site } from "../lib/site";
 import "@fontsource-variable/inter";
+import "@fontsource-variable/inter/wght-italic.css";
 import "@fontsource-variable/fraunces";
-import "@fontsource-variable/source-serif-4";
-import "@fontsource-variable/source-serif-4/standard-italic.css";
 import "./globals.css";
 
 export const metadata: Metadata = {

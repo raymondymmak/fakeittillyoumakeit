@@ -7,7 +7,6 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function HomePage() {
   const essays = projects.map((project) => ({ project, ...getEssay(project) }));
-  const total = essays.reduce((sum, essay) => sum + essay.wordCount, 0);
 
   return (
     <>
@@ -16,14 +15,8 @@ export default function HomePage() {
         <h1 id="site-title">{site.title}</h1>
         <p className="hero-subtitle">{site.subtitle}</p>
         <div className="hero-credit">
-          <div>
-            <p><strong>{site.author}</strong> <span>· {site.affiliation}</span></p>
-            <p>{site.course} — “{site.seminar}” <span>· Instructor: {site.instructor}</span></p>
-          </div>
-          <dl className="hero-count">
-            <dt>Total Word Count</dt>
-            <dd>{total.toLocaleString("en-US")}</dd>
-          </dl>
+          <p><strong>{site.author}</strong> <span>· {site.affiliation}</span></p>
+          <p>{site.course} “{site.seminar}” <span>· Instructor: {site.instructor}</span></p>
         </div>
       </section>
 
