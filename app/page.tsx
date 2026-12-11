@@ -1,12 +1,51 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { formatWords, getEssay } from "../lib/manuscript";
-import { projects, site } from "../lib/site";
+import { projects, site, type Project } from "../lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
+const thumbnails = {
+  "project-1": {
+    src: "/project-thumbnails/amazing-randi.webp",
+    width: 420,
+    height: 588,
+    alt: "The Amazing Randi escape-act poster, with Randi standing beside a metal can and broken restraints.",
+    credit: "Center for Inquiry",
+    source: "https://centerforinquiry.s3.amazonaws.com/wp-content/uploads/sites/29/2021/01/22162044/Randi-poster-732x1024.jpeg",
+  },
+  "project-2": {
+    src: "/project-thumbnails/joss-paper.webp",
+    width: 520,
+    height: 520,
+    alt: "A clear packet of red and gold joss paper with a yellow label.",
+    credit: "Buy1d product photo",
+    source: "https://www.buy1d.com/image/cache/sellers/681/IMG_6344-1000x1000.JPG",
+  },
+  "project-3": {
+    src: "/project-thumbnails/inc-cover.webp",
+    width: 420,
+    height: 420,
+    alt: "Inc. magazine cover showing Elizabeth Holmes beside the headline “The Next Steve Jobs.”",
+    credit: "Inc. cover via Vox Media",
+    source: "https://platform.vox.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/6454333/scan0008_3_73.0.jpg",
+  },
+} satisfies Record<Project["slug"], {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  credit: string;
+  source: string;
+}>;
+
 export default function HomePage() {
-  const essays = projects.map((project) => ({ project, ...getEssay(project) }));
+  const essays = projects.map((project) => ({
+    project,
+    thumbnail: thumbnails[project.slug],
+    ...getEssay(project),
+  }));
 
   return (
     <>
@@ -23,7 +62,7 @@ export default function HomePage() {
       <section className="contents-section" id="contents" aria-label="Portfolio projects and companion pages">
         <div className="site-width">
           <div className="project-grid grid gap-x-8 md:grid-cols-3">
-            {essays.map(({ project, title, wordCount }) => (
+            {essays.map(({ project, thumbnail, title, wordCount }) => (
               <article key={project.slug} className={`project-card project-${project.number}`}>
                 <p className="card-kicker">Project {project.numeral} <span>·</span> {project.form}</p>
                 <h2><Link href={`/${project.slug}`}>{title}</Link></h2>
@@ -31,6 +70,18 @@ export default function HomePage() {
                 <div className="card-footer">
                   <span>{formatWords(wordCount)}</span>
                 </div>
+                <figure className="project-thumbnail">
+                  <Link className="project-thumbnail-link" href={`/${project.slug}`} aria-label={`Read ${title}`}>
+                    <Image
+                      src={thumbnail.src}
+                      width={thumbnail.width}
+                      height={thumbnail.height}
+                      alt={thumbnail.alt}
+                      unoptimized
+                    />
+                  </Link>
+                  <figcaption>Image source: <a href={thumbnail.source}>{thumbnail.credit}</a></figcaption>
+                </figure>
               </article>
             ))}
           </div>
