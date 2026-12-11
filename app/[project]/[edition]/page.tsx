@@ -13,14 +13,14 @@ export const dynamicParams = false;
 export function generateStaticParams() {
   return [
     ...projects.map(({ slug }) => ({ project: slug, edition: "process" })),
-    { project: "project-1", edition: "original" },
+    ...projects.filter(({ hasOriginal }) => hasOriginal).map(({ slug }) => ({ project: slug, edition: "original" })),
   ];
 }
 
 async function resolveEdition({ params }: Props) {
   const { project: slug, edition } = await params;
   const project = projects.find((entry) => entry.slug === slug);
-  if (!project || (edition !== "process" && !(edition === "original" && slug === "project-1"))) notFound();
+  if (!project || (edition !== "process" && !(edition === "original" && project.hasOriginal))) notFound();
   return { project, original: edition === "original" };
 }
 

@@ -19,7 +19,7 @@ export function Essay({ project, original = false }: { project: Project; origina
         <p className="byline">{site.author} <span>·</span> {formatWords(wordCount)} <span>·</span> {site.term}</p>
         <nav className="reading-links" aria-label="Project editions">
           <Link href={`${base}/process`}>Process</Link>
-          {project.number === "01" && <Link href={original ? base : `${base}/original`}>{original ? "Final essay" : "Original draft"}</Link>}
+          {project.hasOriginal && <Link href={original ? base : `${base}/original`}>{original ? "Final essay" : "Original draft"}</Link>}
         </nav>
       </header>
       <div className="reading-width">
