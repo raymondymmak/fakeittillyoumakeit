@@ -20,17 +20,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="contents-section" id="contents" aria-labelledby="contents-title">
+      <section className="contents-section" id="contents" aria-label="Portfolio projects and companion pages">
         <div className="site-width">
-          <h2 id="contents-title" className="contents-title">Table of Contents</h2>
           <div className="project-grid grid gap-x-8 md:grid-cols-3">
             {essays.map(({ project, title, wordCount }) => (
               <article key={project.slug} className={`project-card project-${project.number}`}>
                 <p className="card-kicker">Project {project.numeral} <span>·</span> {project.form}</p>
-                <h3>{title}</h3>
+                <h2><Link href={`/${project.slug}`}>{title}</Link></h2>
                 <p className="card-description">{project.landingDescription}</p>
                 <div className="card-footer">
-                  <Link href={`/${project.slug}`} className="card-link" aria-label={`Read Project ${project.numeral} final essay`}>Read essay</Link>
                   <span>{formatWords(wordCount)}</span>
                 </div>
               </article>
@@ -38,11 +36,11 @@ export default function HomePage() {
           </div>
           <div className="companion-grid grid gap-8 md:grid-cols-2">
             <section className="companion">
-              <h3><Link href="/reflection">Reflection: Letter to Sloan</Link></h3>
+              <h2><Link href="/reflection">Reflection: Letter to Sloan</Link></h2>
               <p>Notes on what changed in my writing, what stayed with me, and what I’d pass on to next semester’s class.</p>
             </section>
             <section className="companion">
-              <h3><Link href="/about">About {site.author}</Link></h3>
+              <h2><Link href="/about">About {site.author}</Link></h2>
               <p>{site.about}</p>
             </section>
           </div>

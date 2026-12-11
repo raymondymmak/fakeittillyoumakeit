@@ -53,22 +53,21 @@ main { min-height: 65vh; }
 
 .contents-section, .paper { background: var(--paper); color: var(--ink); }
 .contents-section { padding: 3.4rem 0 4.45rem; }
-.contents-title, .reading-header h1 { font: 510 clamp(2.55rem, 4.3vw, 4rem)/1.06 var(--display); letter-spacing: -.055em; }
-.contents-title { margin-bottom: 1.65rem; }
+.reading-header h1 { font: 510 clamp(2.55rem, 4.3vw, 4rem)/1.06 var(--display); letter-spacing: -.055em; }
 .card-kicker span { color: var(--rust); }
 .project-card { display: flex; flex-direction: column; min-width: 0; border-top: 2px solid var(--project-color); padding: 1rem 0 1.25rem; }
 .project-01 { --project-color: #a76e52; }
 .project-02 { --project-color: #797e57; }
 .project-03 { --project-color: #737186; }
 .card-kicker { color: var(--muted); letter-spacing: .055em; }
-.project-card h3, .companion h3 { margin: .58rem 0 .65rem; font: 530 clamp(1.48rem, 2.1vw, 1.95rem)/1.12 var(--display); letter-spacing: -.04em; }
+.project-card h2, .companion h2 { margin: .58rem 0 .65rem; font: 530 clamp(1.48rem, 2.1vw, 1.95rem)/1.12 var(--display); letter-spacing: -.04em; }
 .card-description, .companion > p:not(.eyebrow) { font: 400 1.0625rem/1.6 var(--sans); color: var(--muted); }
 .card-description { margin-bottom: 1.15rem; }
 .card-footer { margin-top: auto; display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.2rem; }
 .card-footer > span { font-size: .75rem; color: var(--muted); }
 .card-link { color: var(--rust); font-size: .8rem; font-weight: 650; padding-block: .35rem; text-decoration: underline; text-underline-offset: .21em; }
 .companion-grid { margin-top: 1.15rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
-.companion h3 a { text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: 1px; }
+.project-card h2 a, .companion h2 a { text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: 1px; }
 .companion > p:not(.eyebrow) { margin-bottom: .7rem; }
 
 .paper { min-height: 68vh; padding: 2.4rem 0 5.2rem; }
