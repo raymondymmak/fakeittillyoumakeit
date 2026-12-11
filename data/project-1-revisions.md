@@ -1,0 +1,3 @@
+- alternative reality, made possible by our inputs (senses) & our desires
+- difference between wonder & dangerous belief is whether we agree to be fooled
+- The revised ending returns to the rope trick and ties perception, reasoning, and belonging together instead of branching into free will.
