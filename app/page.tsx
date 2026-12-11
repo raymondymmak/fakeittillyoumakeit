@@ -64,14 +64,19 @@ export default function HomePage() {
           <div className="project-grid grid gap-x-8 md:grid-cols-3">
             {essays.map(({ project, thumbnail, title, wordCount }) => (
               <article key={project.slug} className={`project-card project-${project.number}`}>
-                <p className="card-kicker">Project {project.numeral} <span>·</span> {project.form}</p>
-                <h2><Link href={`/${project.slug}`}>{title}</Link></h2>
-                <p className="card-description">{project.landingDescription}</p>
-                <div className="card-footer">
-                  <span>{formatWords(wordCount)}</span>
-                </div>
-                <figure className="project-thumbnail">
-                  <Link className="project-thumbnail-link" href={`/${project.slug}`} aria-label={`Read ${title}`}>
+                <Link
+                  className="project-card-link"
+                  href={`/${project.slug}`}
+                  aria-labelledby={`${project.slug}-title`}
+                  draggable={false}
+                >
+                  <p className="card-kicker">Project {project.numeral} <span>·</span> {project.form}</p>
+                  <h2 id={`${project.slug}-title`}>{title}</h2>
+                  <p className="card-description">{project.landingDescription}</p>
+                  <div className="card-footer">
+                    <span>{formatWords(wordCount)}</span>
+                  </div>
+                  <div className="project-thumbnail">
                     <Image
                       src={thumbnail.src}
                       width={thumbnail.width}
@@ -79,9 +84,9 @@ export default function HomePage() {
                       alt={thumbnail.alt}
                       unoptimized
                     />
-                  </Link>
-                  <figcaption>Image source: <a href={thumbnail.source}>{thumbnail.credit}</a></figcaption>
-                </figure>
+                  </div>
+                </Link>
+                <p className="project-thumbnail-credit">Image source: <a href={thumbnail.source}>{thumbnail.credit}</a></p>
               </article>
             ))}
           </div>

@@ -55,7 +55,12 @@ main { min-height: 65vh; }
 .contents-section { padding: 3.4rem 0 4.45rem; }
 .reading-header h1 { font: 510 clamp(2.55rem, 4.3vw, 4rem)/1.06 var(--display); letter-spacing: -.055em; }
 .card-kicker span { color: var(--rust); }
-.project-card { display: flex; flex-direction: column; min-width: 0; border-top: 2px solid var(--project-color); padding: 1rem 0 1.25rem; }
+.project-card { position: relative; isolation: isolate; display: flex; flex-direction: column; min-width: 0; border-top: 2px solid var(--project-color); padding: 1rem 0 1.25rem; }
+.project-card-link { flex: 1; display: flex; flex-direction: column; user-select: text; }
+.project-card-link::after { content: ""; position: absolute; z-index: -1; inset: -2px 0 0; }
+.project-card-link:hover::after { outline: 1px solid var(--project-color); outline-offset: 4px; }
+.project-card-link:focus-visible { outline: none; }
+.project-card-link:focus-visible::after { outline: 2px solid #b95d37; outline-offset: 4px; }
 .project-01 { --project-color: #a76e52; }
 .project-02 { --project-color: #797e57; }
 .project-03 { --project-color: #737186; }
@@ -65,15 +70,13 @@ main { min-height: 65vh; }
 .card-description { margin-bottom: 1.15rem; }
 .card-footer { margin-top: auto; display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.2rem; }
 .card-footer > span { font-size: .75rem; color: var(--muted); }
-.project-thumbnail { margin-top: 1rem; }
-.project-thumbnail-link { display: block; aspect-ratio: 1; background: #e9dfd2; }
-.project-thumbnail-link img { width: 100%; height: 100%; object-fit: contain; }
-.project-thumbnail-link:hover { box-shadow: 0 0 0 2px var(--project-color); }
-.project-thumbnail figcaption { margin-top: .5rem; color: var(--muted); font-size: .75rem; }
-.project-thumbnail figcaption a { text-decoration: underline; text-underline-offset: .16em; }
+.project-thumbnail { margin-top: 1rem; min-height: 0; aspect-ratio: 1; background: #e9dfd2; }
+.project-thumbnail img { width: 100%; height: 100%; object-fit: contain; }
+.project-thumbnail-credit { margin-top: .5rem; color: var(--muted); font-size: .75rem; pointer-events: none; }
+.project-thumbnail-credit a { pointer-events: auto; text-decoration: underline; text-underline-offset: .16em; }
 .card-link { color: var(--rust); font-size: .8rem; font-weight: 650; padding-block: .35rem; text-decoration: underline; text-underline-offset: .21em; }
 .companion-grid { margin-top: 1.15rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
-.project-card h2 a, .companion h2 a { text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: 1px; }
+.project-card-link h2, .companion h2 a { text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: 1px; }
 .companion > p:not(.eyebrow) { margin-bottom: .7rem; }
 
 .paper { min-height: 68vh; padding: 2.4rem 0 5.2rem; }
