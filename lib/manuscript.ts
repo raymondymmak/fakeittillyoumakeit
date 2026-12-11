@@ -6,8 +6,18 @@ export function readMarkdown(file: string) {
   return readFileSync(join(process.cwd(), "data", `${file}.md`), "utf8").trim();
 }
 
-export function readOptionalMarkdown(file: string) {
-  return existsSync(join(process.cwd(), "data", `${file}.md`)) ? readMarkdown(file) : null;
+export function getProcessStages(project: Project) {
+  const stages = readMarkdown(`process/${project.slug}`).split(/^## Step /m).slice(1);
+  if (stages.length !== 6) throw new Error(`Expected six process stages for ${project.slug}`);
+  return stages.map((stage, index) => {
+    const [, number, title, notebook, summary, excerpts] = stage.match(
+      /^(\d+) · (.+) \((.+)\)\r?\n\*\*What changed:\*\* ([^\r\n]+)\r?\n\r?\n\*\*From my notebook:\*\*\r?\n([\s\S]+)$/,
+    ) ?? [];
+    if (Number(number) !== index + 1 || !excerpts) {
+      throw new Error(`Invalid stage ${index + 1} for ${project.slug}`);
+    }
+    return { title, notebook, summary, excerpts: excerpts.trimEnd() };
+  });
 }
 
 export function publicFigure(file: string) {

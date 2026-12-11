@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Markdown from "react-markdown";
-import { formatWords, getEssay, publicFigure, readMarkdown } from "../lib/manuscript";
+import { formatWords, getEssay } from "../lib/manuscript";
 import { site, type Project } from "../lib/site";
+import { ProjectSources } from "./project-sources";
 import { ReadingProgress } from "./reading-progress";
 
 export function Essay({ project, original = false }: { project: Project; original?: boolean }) {
@@ -18,30 +19,11 @@ export function Essay({ project, original = false }: { project: Project; origina
         <p className="byline">{site.author} <span>·</span> {formatWords(wordCount)} <span>·</span> {site.term}</p>
         <nav className="reading-links" aria-label="Project editions">
           <Link href={`${base}/process`}>Process</Link>
-          {project.number === "01" && <Link href={original ? base : `${base}/original`}>{original ? "Revised final" : "Original draft"}</Link>}
-          <Link href={`/works-cited#${project.slug}`}>Works Cited</Link>
+          {project.number === "01" && <Link href={original ? base : `${base}/original`}>{original ? "Final essay" : "Original draft"}</Link>}
+          <Link href={original ? `/works-cited#${project.slug}` : "#works-cited"}>Works Cited</Link>
         </nav>
       </header>
       <div className="reading-width">
-        {!original && project.number === "01" && (
-          <aside className="editorial-note" aria-labelledby="changes-heading">
-            <p className="eyebrow">Revision notes</p>
-            <h2 id="changes-heading">What Changed</h2>
-            <Markdown>{readMarkdown("project-1-revisions")}</Markdown>
-            <div className="comparison-slot" aria-label="Before and after screenshot slots">
-              {["Before", "After"].map((label) => {
-                const image = publicFigure(`project-1-${label.toLowerCase()}.jpg`);
-                return image ? (
-                  <figure key={label}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={image} alt={`${label} revision screenshot`} loading="lazy" />
-                    <figcaption>{label}</figcaption>
-                  </figure>
-                ) : <span key={label}>{label} · screenshot slot</span>;
-              })}
-            </div>
-          </aside>
-        )}
         {project.number === "02" && (
           <aside className="draft-note"><strong>Revision in progress.</strong> This is the current Essay II draft; final portfolio revisions are underway.</aside>
         )}
@@ -69,9 +51,15 @@ export function Essay({ project, original = false }: { project: Project; origina
             );
           })}
         </div>
+        {!original && (
+          <section className="citation-section" id="works-cited" aria-labelledby="works-cited-heading">
+            <h2 id="works-cited-heading">Works Cited</h2>
+            <ProjectSources project={project} />
+          </section>
+        )}
         <div className="end-links">
           <Link className="back-link" href="/">← Table of Contents</Link>
-          <Link className="card-link" href={`/works-cited#${project.slug}`}>Works Cited</Link>
+          <Link className="card-link" href={`/works-cited#${project.slug}`}>{original ? "Works Cited" : "Combined bibliography"}</Link>
         </div>
       </div>
     </article>
