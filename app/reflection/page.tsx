@@ -12,10 +12,8 @@ export const metadata: Metadata = {
 export default function ReflectionPage() {
   return (
     <article className="paper">
-      <EditorialHeading label="Reflective Essay" title="Letter to Sloan"
-        intro="On writing, reading, and critical thinking in COLWRIT R4A." />
+      <EditorialHeading label="Reflective Essay" title="Letter to Sloan" />
       <div className="reading-width">
-        <p className="draft-note"><strong>Working outline.</strong> These notes are organized around the three reflection prompts.</p>
         <div className="prose reflection-prose"><Markdown>{readMarkdown("reflection")}</Markdown></div>
       </div>
     </article>
