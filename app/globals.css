@@ -136,12 +136,7 @@ main { min-height: 65vh; }
 .bibliography > p { padding-left: 1.4em; text-indent: -1.4em; }
 
 footer { border-top: 1px solid var(--fine-dark); }
-.footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.8rem; }
-.footer-title { font: 520 1.25rem/1.2 var(--display); letter-spacing: -.04em; }
-.footer-inner p, .footer-inner nav { color: #cfbfb3; font-size: .73rem; }
-.footer-inner p { margin-top: .38rem; }
-.footer-inner nav { display: flex; flex-wrap: wrap; gap: 1rem; }
-.footer-inner a:hover { color: var(--copper); }
+.footer-attribution { padding-block: 1.8rem; color: #cfbfb3; font-size: .875rem; }
 
 @media (max-width: 640px) {
   .process-rail ol { grid-template-columns: 1fr; gap: .2rem; }

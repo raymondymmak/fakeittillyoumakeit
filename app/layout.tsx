@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Navigation } from "../components/navigation";
 import { site } from "../lib/site";
 import "@fontsource-variable/inter";
@@ -23,16 +22,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Navigation />
         <main id="main-content">{children}</main>
         <footer>
-          <div className="site-width footer-inner">
-            <div>
-              <Link href="/" className="footer-title">{site.title}</Link>
-              <p>{site.author} · UC Berkeley · {site.course} · {site.term}</p>
-            </div>
-            <nav aria-label="Footer">
-              <Link href="/reflection">Reflection</Link>
-              <Link href="/about">About</Link>
-            </nav>
-          </div>
+          <p className="site-width footer-attribution">Raymond Mak · COLWRIT R4A</p>
         </footer>
       </body>
     </html>
