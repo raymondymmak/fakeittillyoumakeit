@@ -15,6 +15,7 @@ export default function AboutPage() {
       <div className="prose reading-width">
         <p>{site.about}</p>
         <p>I wrote these three essays for {site.course}, “{site.seminar},” at UC Berkeley in Fall 2026 with {site.instructor}.</p>
+        <p><a href="https://raymondymmak.vercel.app">Raymond Mak’s personal website</a></p>
       </div>
     </article>
   );
