@@ -52,7 +52,7 @@ export default function HomePage() {
       <section className="site-width hero" aria-labelledby="site-title">
         <p className="eyebrow hero-kicker">Writing Portfolio · {site.term}</p>
         <h1 id="site-title">{site.title}</h1>
-        <p className="hero-subtitle">{site.subtitle}</p>
+        <p className="hero-subtitle">Three essays on the same human instinct to believe—when we ask to be fooled, when belief holds a family together, and when someone turns that wiring into a pitch deck.</p>
         <div className="hero-credit">
           <p><strong>{site.author}</strong> <span>· {site.affiliation}</span></p>
           <p>{site.course} “{site.seminar}” <span>· Instructor: {site.instructor}</span></p>
@@ -70,7 +70,7 @@ export default function HomePage() {
                   aria-labelledby={`${project.slug}-title`}
                   draggable={false}
                 >
-                  <p className="card-kicker">Project {project.numeral} <span>·</span> {project.form}</p>
+                  <p className="card-kicker">PROJECT {project.numeral} <span>·</span> {project.arcTheme}</p>
                   <h2 id={`${project.slug}-title`}>{title}</h2>
                   <p className="card-description">{project.landingDescription}</p>
                   <div className="card-footer">
@@ -87,6 +87,7 @@ export default function HomePage() {
                   </div>
                 </Link>
                 <p className="project-thumbnail-credit">Image source: <a href={thumbnail.source}>{thumbnail.credit}</a></p>
+                {project !== projects.at(-1) && <span className="project-progression" aria-hidden="true">→</span>}
               </article>
             ))}
           </div>
