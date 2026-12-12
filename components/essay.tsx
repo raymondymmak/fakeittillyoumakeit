@@ -1,20 +1,21 @@
 import Link from "next/link";
 import Markdown from "react-markdown";
 import { formatWords, getEssay } from "../lib/manuscript";
-import { site, type Project } from "../lib/site";
+import { projects, site, type Project } from "../lib/site";
 import { ProjectSources } from "./project-sources";
 import { ReadingProgress } from "./reading-progress";
 
 export function Essay({ project, original = false }: { project: Project; original?: boolean }) {
   const { title, wordCount, blocks } = getEssay(project, original);
   const base = `/${project.slug}`;
+  const next = !original && projects[projects.findIndex(({ slug }) => slug === project.slug) + 1];
 
   return (
     <article className="paper">
       <ReadingProgress />
       <header className="reading-header reading-width">
         <Link className="back-link" href="/">← Table of Contents</Link>
-        <p className="eyebrow">Project {project.numeral} / {original ? "Original draft" : project.form}</p>
+        <p className="eyebrow">{original ? `Project ${project.numeral} / Original draft` : `PART ${project.numeral} · ${project.arcTheme}`}</p>
         <h1>{title}</h1>
         <p className="byline">{site.author} <span>·</span> {formatWords(wordCount)} <span>·</span> {site.term}</p>
         <nav className="reading-links" aria-label="Project editions">
@@ -55,6 +56,7 @@ export function Essay({ project, original = false }: { project: Project; origina
         )}
         <div className="end-links">
           <Link className="back-link" href="/">← Table of Contents</Link>
+          {next && <Link className="card-link" href={`/${next.slug}`}>Next in the arc →</Link>}
         </div>
       </div>
     </article>

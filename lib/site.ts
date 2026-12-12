@@ -19,6 +19,7 @@ export const projects = [
     numeral: "I",
     number: "01",
     theme: "Magic & misdirection",
+    arcTheme: "HARMLESS ILLUSION",
     form: "Argument essay",
     landingDescription: "Magic fools our minds, in a good way. Where else are we just as easy to trick?",
     description:
@@ -30,6 +31,7 @@ export const projects = [
     numeral: "II",
     number: "02",
     theme: "Ritual & remembrance",
+    arcTheme: "MEANINGFUL ILLUSION",
     form: "Narrative profile",
     landingDescription: "Grave-sweeping has persisted for thousands of years. Will it survive the digital age?",
     description:
@@ -41,6 +43,7 @@ export const projects = [
     numeral: "III",
     number: "03",
     theme: "Ambition & self-deception",
+    arcTheme: "EXPLOITATIVE ILLUSION",
     form: "Expository essay",
     landingDescription: "Silicon Valley prides itself on science. So why does it breed so many cons?",
     description:
